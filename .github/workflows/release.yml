@@ -1,0 +1,47 @@
+name: Release
+
+# Release only from commits that land on main. A pull_request trigger would tag
+# and release the PR's merge commit as well, so every merged PR produced two
+# versions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Two merges in quick succession must not compute the same next version.
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Conventional Commits decide the bump: feat -> minor, fix -> patch,
+      # feat! / BREAKING CHANGE -> major. Anything else (chore, docs, ci, ...)
+      # makes no release, and neither does a commit that only touches files
+      # outside the module itself (docs, images, examples, workflows).
+      - name: Calculate and push tag
+        id: tag
+        uses: mathieudutour/github-tag-action@v7
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          release_branches: main
+          default_bump: false
+          path_filter: '*.tf,lambda,scripts'
+
+      - name: Create GitHub release
+        if: steps.tag.outputs.new_tag != ''
+        uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ steps.tag.outputs.new_tag }}
+          name: Release ${{ steps.tag.outputs.new_tag }}
+          body: ${{ steps.tag.outputs.changelog }}

@@ -5,7 +5,6 @@ locals {
   # so the default here has to track redis_port rather than being a fixed 16379.
   redis_cluster_port = coalesce(var.redis_cluster_port, var.redis_port + 10000)
   total_nodes        = var.redis_master_count + var.redis_replica_count
-  redis_nodes        = [for i in range(local.total_nodes) : "redis-node-${i}"]
   aws_region         = var.aws_region != null ? var.aws_region : data.aws_region.current.name
 
   # Cluster the Redis service runs on: either the one this module creates or an existing one
