@@ -26,10 +26,7 @@ def handler(event, context):
     service_name = os.environ['ECS_SERVICE_NAME']
     master_count = int(os.environ['REDIS_MASTER_COUNT'])
     replica_count = int(os.environ['REDIS_REPLICA_COUNT'])
-    namespace = os.environ['CLOUDMAP_NAMESPACE']
-    service = os.environ['CLOUDMAP_SERVICE']
     redis_port = int(os.environ.get('REDIS_PORT', '6379'))
-    redis_cluster_port = int(os.environ.get('REDIS_CLUSTER_PORT', '16379'))
 
     security_group_id = os.environ['SECURITY_GROUP_ID']
     client_rule_desc = os.environ.get('CLIENT_RULE_DESC', 'redis client access')
@@ -319,8 +316,6 @@ def is_cluster_initialized(node_ip: str, redis_port: int = 6379) -> bool:
     Lambda is in the same VPC, so it can reach the nodes directly.
     """
     try:
-        import redis
-
         print(f"Checking cluster status on {node_ip}:{redis_port}...")
 
         # Connect to the node
@@ -378,8 +373,6 @@ def assert_nodes_empty(node_ips: List[str], redis_port: int, force: bool = False
     whatever the nodes are holding, so it only happens when the invocation asked
     for it explicitly.
     """
-    import redis
-
     problems = []
 
     for ip in node_ips:
@@ -424,8 +417,6 @@ def create_cluster_direct(node_ips: List[str], replicas_per_master: int, redis_p
     Lambda is in the same VPC as the Redis tasks, so it can reach them.
     """
     try:
-        import redis
-
         print(f"Creating cluster with nodes: {node_ips}")
         print(f"Replicas per master: {replicas_per_master}")
         print(f"Redis port: {redis_port}")
@@ -470,9 +461,6 @@ def create_cluster_direct(node_ips: List[str], replicas_per_master: int, redis_p
                 )
 
         print("All nodes clean. Starting cluster creation...")
-
-        # Build node list
-        nodes = [{'host': ip, 'port': redis_port} for ip in node_ips]
 
         # Use redis-py-cluster or direct redis commands
         # First, let's try to create the cluster using CLUSTER MEET commands

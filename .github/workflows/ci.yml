@@ -96,3 +96,5 @@ jobs:
       - uses: astral-sh/ruff-action@v4.1.0
         with:
           src: lambda
+          # Same version as .pre-commit-config.yaml; rules come from ruff.toml.
+          version: 0.17.6

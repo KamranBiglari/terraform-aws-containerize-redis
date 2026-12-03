@@ -1,0 +1,8 @@
+# Matches the Lambda runtime in main.tf.
+target-version = "py311"
+
+[lint]
+# Pyflakes and the pycodestyle error rules: unused or undefined names, syntax
+# errors and the like - things that are bugs, not style. Newer ruff releases
+# enable many more rules by default, so pin the set here to keep CI stable.
+select = ["E4", "E7", "E9", "F"]
