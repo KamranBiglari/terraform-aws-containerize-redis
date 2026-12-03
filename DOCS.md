@@ -309,9 +309,14 @@ force_cluster_recreate = true
 ```
 
 That sets `FORCE_CLUSTER_RECREATE` on the Lambda and applies to every
-initialization, **including the automatic ones**, so every deployment flushes the
-nodes and rebuilds. Leave it at its `false` default for anything holding data you
-care about.
+initialization, **including the automatic ones after a deployment**, so every
+deployment flushes the nodes and rebuilds. Leave it at its `false` default for
+anything holding data you care about.
+
+Only `SERVICE_DEPLOYMENT_COMPLETED` follows the default. ECS re-sends
+`SERVICE_STEADY_STATE` for a healthy, unchanged service about every six hours;
+those runs never force a rebuild, they only re-initialize a cluster that is not
+formed.
 
 A value in the invocation payload always wins over the environment default, in both
 directions: `{"force_recreate": true}` forces a rebuild where the default is
