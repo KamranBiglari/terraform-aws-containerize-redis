@@ -688,6 +688,11 @@ resource "null_resource" "build_lambda_layer" {
 # Re-initialize whenever the service reaches steady state again - a restart, a
 # scale change, or a new task definition all replace the Redis nodes. The Lambda
 # is a no-op when it finds a healthy cluster already in place.
+#
+# ECS also re-sends SERVICE_STEADY_STATE for an unchanged, healthy service about
+# every six hours. Those runs are kept on purpose as a cheap self-check, which is
+# why the Lambda applies force_cluster_recreate to SERVICE_DEPLOYMENT_COMPLETED
+# only - otherwise the heartbeat would flush the cluster on a timer.
 resource "aws_cloudwatch_event_rule" "ecs_service_stable" {
   count = var.enable_cluster_init ? 1 : 0
 

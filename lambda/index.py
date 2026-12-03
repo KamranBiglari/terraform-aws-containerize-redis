@@ -133,12 +133,23 @@ def resolve_force_recreate(payload: dict) -> Tuple[bool, str]:
 
     An explicit value in the payload wins in both directions, so a one-off
     invocation can force a rebuild in an environment that does not default to it,
-    and can also switch off an environment that does. EventBridge invocations carry
-    no payload, so they follow the environment default.
+    and can also switch off an environment that does.
+
+    EventBridge invocations carry no force value. Only a completed deployment
+    follows the environment default: ECS re-sends SERVICE_STEADY_STATE for a
+    healthy service roughly every six hours with nothing having changed, and
+    letting that heartbeat follow a `true` default would flush the cluster on a
+    timer. Steady-state events therefore never force; they only repair a cluster
+    that is not initialized.
     """
     if 'force_recreate' in payload or 'force' in payload:
         value = payload.get('force_recreate', payload.get('force'))
         return is_truthy(value), 'invocation payload'
+
+    if payload.get('source') == 'aws.ecs':
+        event_name = (payload.get('detail') or {}).get('eventName', '')
+        if event_name != 'SERVICE_DEPLOYMENT_COMPLETED':
+            return False, f'{event_name or "ECS"} event (only deployments follow the environment default)'
 
     return (
         is_truthy(os.environ.get('FORCE_CLUSTER_RECREATE', 'false')),

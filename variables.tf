@@ -305,7 +305,7 @@ variable "existing_redis_password_secret_key" {
 }
 
 variable "force_cluster_recreate" {
-  description = "Default for the initialization Lambda's force-recreate behaviour. When true, every initialization flushes all keys and rebuilds the cluster even if it is healthy, which means DATA LOSS on every deployment - intended for disposable environments. A `force_recreate` value in the invocation payload overrides this either way."
+  description = "Default for the initialization Lambda's force-recreate behaviour. When true, every initialization flushes all keys and rebuilds the cluster even if it is healthy, which means DATA LOSS on every deployment - intended for disposable environments. Of the automatic runs, only completed deployments are forced: the steady-state events ECS repeats about every six hours never flush the cluster. A `force_recreate` value in the invocation payload overrides this either way."
   type        = bool
   default     = false
 }
