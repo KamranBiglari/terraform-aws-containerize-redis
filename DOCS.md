@@ -2,7 +2,7 @@
 
 [![Terraform Registry](https://img.shields.io/badge/Terraform%20Registry-KamranBiglari%2Fcontainerize--redis-blue)](https://registry.terraform.io/modules/KamranBiglari/containerize-redis/aws/latest)
 [![GitHub](https://img.shields.io/badge/GitHub-KamranBiglari%2Fterraform--aws--containerize--redis-black)](https://github.com/KamranBiglari/terraform-aws-containerize-redis)
-![Terraform](https://img.shields.io/badge/Terraform-%3E%3D%201.3-purple)
+![Terraform](https://img.shields.io/badge/Terraform-%3E%3D%201.9-purple)
 ![AWS](https://img.shields.io/badge/AWS-ECS%20Fargate%20%7C%20Cloud%20Map%20%7C%20Lambda%20%7C%20EventBridge-orange)
 
 A Terraform module to deploy a production-ready Redis cluster on AWS ECS Fargate with automatic service discovery using AWS CloudMap.
@@ -50,7 +50,7 @@ This module creates:
 ## Prerequisites
 
 - AWS Account with appropriate permissions
-- Terraform >= 1.3
+- Terraform >= 1.9
 - VPC with private subnets (recommended)
 - `bash` on the machine running Terraform, plus Docker (recommended) or Python 3
   with pip, to build the initialization Lambda layer - see

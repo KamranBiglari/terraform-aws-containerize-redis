@@ -3,7 +3,7 @@
 
 [![Terraform Registry](https://img.shields.io/badge/Terraform%20Registry-KamranBiglari%2Fcontainerize--redis-blue)](https://registry.terraform.io/modules/KamranBiglari/containerize-redis/aws/latest)
 [![GitHub](https://img.shields.io/badge/GitHub-KamranBiglari%2Fterraform--aws--containerize--redis-black)](https://github.com/KamranBiglari/terraform-aws-containerize-redis)
-![Terraform](https://img.shields.io/badge/Terraform-%3E%3D%201.3-purple)
+![Terraform](https://img.shields.io/badge/Terraform-%3E%3D%201.9-purple)
 ![AWS](https://img.shields.io/badge/AWS-ECS%20Fargate%20%7C%20Cloud%20Map%20%7C%20Lambda%20%7C%20EventBridge-orange)
 
 A Terraform module to deploy a production-ready Redis cluster on AWS ECS Fargate with automatic service discovery using AWS CloudMap.
@@ -49,7 +49,7 @@ This module creates:
 ## Prerequisites
 
 - AWS Account with appropriate permissions
-- Terraform >= 1.3
+- Terraform >= 1.9
 - VPC with private subnets (recommended)
 - `bash` on the machine running Terraform, plus Docker (recommended) or Python 3
   with pip, to build the initialization Lambda layer - see
@@ -650,9 +650,10 @@ For issues and questions:
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
 | <a name="requirement_archive"></a> [archive](#requirement\_archive) | >= 2.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.0 |
+| <a name="requirement_null"></a> [null](#requirement\_null) | >= 3.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | >= 3.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | >= 0.9 |
 
@@ -664,7 +665,7 @@ For issues and questions:
 |------|---------|
 | <a name="provider_archive"></a> [archive](#provider\_archive) | >= 2.0 |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.0 |
-| <a name="provider_null"></a> [null](#provider\_null) | n/a |
+| <a name="provider_null"></a> [null](#provider\_null) | >= 3.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | >= 3.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | >= 0.9 |
 
