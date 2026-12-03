@@ -36,7 +36,9 @@ variable "redis_cluster_port" {
   default     = null
 
   validation {
-    condition     = var.redis_cluster_port == null || (var.redis_cluster_port > 0 && var.redis_cluster_port < 65536)
+    # A conditional rather than ||: Terraform before 1.12 evaluates both sides of
+    # || and fails comparing null with a number.
+    condition     = var.redis_cluster_port == null ? true : (var.redis_cluster_port > 0 && var.redis_cluster_port < 65536)
     error_message = "Redis cluster port must be between 1 and 65535."
   }
 }
