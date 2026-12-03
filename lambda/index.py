@@ -2,7 +2,6 @@ import os
 import json
 import time
 import boto3
-import subprocess
 from typing import List, Dict, Tuple
 
 ecs_client = boto3.client('ecs')

@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  # The Lambda layer's Python dependencies ship with the module, so an update
+  # is a fix and gets released.
+  - package-ecosystem: pip
+    directory: /lambda
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: fix
+      include: scope
